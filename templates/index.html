@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="home-card">
+    <h1>Bem-vindo ao Mini Sistema Flask</h1>
+    <p>Gerencie seu cadastro, faça login e edite seu perfil de forma simples e prática.</p>
+
+    {% if not session.get('user_id') %}
+        <div class="home-actions">
+            <a href="{{ url_for('login') }}" class="btn">Login</a>
+            <a href="{{ url_for('register') }}" class="btn">Cadastro</a>
+        </div>
+    {% else %}
+        <div class="home-actions">
+            <a href="{{ url_for('profile') }}" class="btn">Ir para Perfil</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

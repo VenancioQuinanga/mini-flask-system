@@ -1,0 +1,522 @@
+Boa! 😎 Vamos deixar o projeto mais bonitinho com **arquivos estáticos CSS** e algumas classes para estilizar os formulários, botões e layout.  
+
+---
+
+## 📂 Estrutura atualizada
+```
+project/
+│── app.py
+│── models.py
+│── requirements.txt
+│── instance/
+│    └── app.db
+├── templates/
+│    ├── base.html
+│    ├── index.html
+│    ├── register.html
+│    ├── login.html
+│    ├── profile.html
+│    └── edit_profile.html
+└── static/
+     └── style.css
+```
+
+---
+
+## 🔹 `base.html` com classes
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Flask App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}">Home</a>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('profile') }}">Perfil</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Cadastro</a>
+        {% endif %}
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
+```
+
+---
+
+## 🔹 Exemplo de `register.html` com classes
+```html
+{% extends "base.html" %}
+{% block title %}Cadastro{% endblock %}
+{% block content %}
+<h2>Cadastro</h2>
+<form method="POST" class="form">
+    <label>Nome:</label>
+    <input type="text" name="nome" class="input"><br>
+    <label>Email:</label>
+    <input type="email" name="email" class="input"><br>
+    <label>Senha:</label>
+    <input type="password" name="senha" class="input"><br>
+    <button type="submit" class="btn">Cadastrar</button>
+</form>
+{% endblock %}
+```
+
+---
+
+## 🔹 Arquivo `static/style.css`
+```css
+/* Reset simples */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #333;
+    padding: 10px;
+}
+.navbar a {
+    color: #fff;
+    margin-right: 15px;
+    text-decoration: none;
+}
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* Container */
+.container {
+    width: 80%;
+    margin: 20px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Formulários */
+.form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+.input {
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+.btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* Alerts */
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+.alert.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+.alert.danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+.alert.warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+.alert.info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+```
+
+---
+
+## 🔹 Resultado
+- Navbar escura com links.
+- Formulários centralizados e estilizados.
+- Botões verdes com hover.
+- Mensagens flash coloridas (sucesso, erro, aviso, info).
+
+---
+
+👉 Assim você já tem um **mini front-end estilizado** para acompanhar o back-end Flask.  
+Quer que eu te monte também uma **versão com Bootstrap** (mais profissional, menos código CSS manual)?
+venancio Quinanga <venancioquinanga@gmail.com>
+	
+14:29 (há 7 horas)
+	
+	
+para mim
+Boa ideia! Um sistema de cadastro/login e perfil é realmente perfeito para aplicar os conceitos fundamentais do Flask. Vou te sugerir um projeto simples, mas completo, que cobre **rotas, templates, Jinja, formulários, banco de dados SQLite com SQLAlchemy, CRUD e sessões**:
+
+---
+
+## 💡 Projeto sugerido: **Mini Sistema de Usuários (Cadastro, Login e Perfil)**
+
+### Funcionalidades principais
+- **Cadastro de usuário**  
+  - Formulário com nome, email e senha (hash da senha com `werkzeug.security`).
+  - Validação de dados (email único, senha mínima).
+
+- **Login e Logout**  
+  - Autenticação usando sessões do Flask.
+  - Redirecionamento para página de perfil após login.
+
+- **Perfil do usuário**  
+  - Exibir dados cadastrados.
+  - Permitir edição (CRUD: Update).
+  - Possibilidade de excluir conta (CRUD: Delete).
+
+- **Página inicial (Home)**  
+  - Links para login/cadastro.
+  - Se logado, mostrar "Bem-vindo, [nome]" com botão de logout.
+
+---
+
+### Estrutura de rotas
+| Rota | Função |
+|------|--------|
+| `/` | Página inicial |
+| `/register` | Cadastro de usuário |
+| `/login` | Login |
+| `/logout` | Logout |
+| `/profile` | Perfil do usuário (somente logado) |
+| `/edit_profile` | Editar dados |
+| `/delete_account` | Excluir conta |
+
+---
+
+### Conceitos aplicados
+- **Rotas Flask** → cada funcionalidade terá sua rota.
+- **Templates + Jinja** → usar herança de templates (`base.html`) e renderização dinâmica.
+- **Formulários** → `Flask-WTF` ou `request.form` para capturar dados.
+- **Banco de dados SQLite + SQLAlchemy** → tabela `User` com colunas `id`, `nome`, `email`, `senha`.
+- **CRUD** → Create (cadastro), Read (perfil), Update (editar), Delete (excluir).
+- **Sessões** → manter usuário logado e proteger rotas privadas.
+
+---
+
+### Exemplo de modelo User (SQLAlchemy)
+```python
+from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import generate_password_hash, check_password_hash
+
+db = SQLAlchemy()
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nome = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    senha_hash = db.Column(db.String(200), nullable=False)
+
+    def set_password(self, senha):
+        self.senha_hash = generate_password_hash(senha)
+
+    def check_password(self, senha):
+        return check_password_hash(self.senha_hash, senha)
+```
+
+---
+
+### Extras para deixar mais interessante
+- Upload de foto de perfil (com `Flask-Uploads` ou `Flask-WTF`).
+- Mensagens flash (`flask.flash`) para feedback ao usuário.
+- Proteção de rotas com `@login_required` (pode criar um decorator simples).
+
+---
+
+👉 Esse projeto é simples, mas já dá para aplicar praticamente **todos os conceitos essenciais do Flask**.  
+Se quiser, posso te montar um **roteiro passo a passo** para implementar com seus alunos (tipo: Semana 1 → rotas e templates, Semana 2 → formulários, Semana 3 → banco de dados, etc.).  
+
+Quer que eu organize esse roteiro didático para você usar na formação?
+venancio Quinanga <venancioquinanga@gmail.com>
+	
+14:32 (há 7 horas)
+	
+	
+para mim
+Perfeito 🚀! Vou te passar um **exemplo completo** de como estruturar esse mini sistema em Flask.  
+A ideia é que você tenha os **códigos das páginas (templates)** e as **lógicas principais (rotas, autenticação, CRUD)**.  
+
+---
+
+## 📂 Estrutura de diretórios
+```
+project/
+│── app.py
+│── models.py
+│── requirements.txt
+│── instance/
+│ └── app.db
+└── templates/
+     ├── base.html
+     ├── index.html
+     ├── register.html
+     ├── login.html
+     ├── profile.html
+     └── edit_profile.html
+```
+
+---
+
+## 🔹 Arquivo `app.py`
+```python
+from flask import Flask, render_template, request, redirect, url_for, session, flash
+from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import generate_password_hash, check_password_hash
+import os
+
+app = Flask(__name__)
+app.secret_key = "segredo_super_secreto"
+
+# Configuração do banco SQLite
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///instance/app.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+db = SQLAlchemy(app)
+
+# Modelo de Usuário
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nome = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    senha_hash = db.Column(db.String(200), nullable=False)
+
+    def set_password(self, senha):
+        self.senha_hash = generate_password_hash(senha)
+
+    def check_password(self, senha):
+        return check_password_hash(self.senha_hash, senha)
+
+# Criar tabelas
+with app.app_context():
+    db.create_all()
+
+# Rota inicial
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+# Cadastro
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        nome = request.form["nome"]
+        email = request.form["email"]
+        senha = request.form["senha"]
+
+        if User.query.filter_by(email=email).first():
+            flash("Email já cadastrado!", "danger")
+            return redirect(url_for("register"))
+
+        user = User(nome=nome, email=email)
+        user.set_password(senha)
+        db.session.add(user)
+        db.session.commit()
+        flash("Cadastro realizado com sucesso!", "success")
+        return redirect(url_for("login"))
+
+    return render_template("register.html")
+
+# Login
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"]
+        senha = request.form["senha"]
+
+        user = User.query.filter_by(email=email).first()
+        if user and user.check_password(senha):
+            session["user_id"] = user.id
+            flash("Login realizado!", "success")
+            return redirect(url_for("profile"))
+        else:
+            flash("Email ou senha inválidos!", "danger")
+
+    return render_template("login.html")
+
+# Logout
+@app.route("/logout")
+def logout():
+    session.pop("user_id", None)
+    flash("Logout realizado!", "info")
+    return redirect(url_for("index"))
+
+# Perfil
+@app.route("/profile")
+def profile():
+    if "user_id" not in session:
+        flash("Faça login para acessar o perfil!", "warning")
+        return redirect(url_for("login"))
+
+    user = User.query.get(session["user_id"])
+    return render_template("profile.html", user=user)
+
+# Editar perfil
+@app.route("/edit_profile", methods=["GET", "POST"])
+def edit_profile():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user = User.query.get(session["user_id"])
+    if request.method == "POST":
+        user.nome = request.form["nome"]
+        db.session.commit()
+        flash("Perfil atualizado!", "success")
+        return redirect(url_for("profile"))
+
+    return render_template("edit_profile.html", user=user)
+
+# Excluir conta
+@app.route("/delete_account")
+def delete_account():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user = User.query.get(session["user_id"])
+    db.session.delete(user)
+    db.session.commit()
+    session.pop("user_id", None)
+    flash("Conta excluída!", "danger")
+    return redirect(url_for("index"))
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+---
+
+## 🔹 Templates (HTML com Jinja)
+
+### `base.html`
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Flask App{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('profile') }}">Perfil</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Cadastro</a>
+        {% endif %}
+    </nav>
+    <hr>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</body>
+</html>
+```
+
+### `index.html`
+```html
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Bem-vindo ao Mini Sistema Flask</h1>
+{% endblock %}
+```
+
+### `register.html`
+```html
+{% extends "base.html" %}
+{% block title %}Cadastro{% endblock %}
+{% block content %}
+<h2>Cadastro</h2>
+<form method="POST">
+    Nome: <input type="text" name="nome"><br>
+    Email: <input type="email" name="email"><br>
+    Senha: <input type="password" name="senha"><br>
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}
+```
+
+### `login.html`
+```html
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h2>Login</h2>
+<form method="POST">
+    Email: <input type="email" name="email"><br>
+    Senha: <input type="password" name="senha"><br>
+    <button type="submit">Entrar</button>
+</form>
+{% endblock %}
+```
+
+### `profile.html`
+```html
+{% extends "base.html" %}
+{% block title %}Perfil{% endblock %}
+{% block content %}
+<h2>Perfil</h2>
+<p>Nome: {{ user.nome }}</p>
+<p>Email: {{ user.email }}</p>
+<a href="{{ url_for('edit_profile') }}">Editar Perfil</a> |
+<a href="{{ url_for('delete_account') }}">Excluir Conta</a>
+{% endblock %}
+```
+
+### `edit_profile.html`
+```html
+{% extends "base.html" %}
+{% block title %}Editar Perfil{% endblock %}
+{% block content %}
+<h2>Editar Perfil</h2>
+<form method="POST">
+    Nome: <input type="text" name="nome" value="{{ user.nome }}"><br>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}
+```
+
+---
+
+✅ Com isso você tem um sistema funcional de **cadastro, login, autenticação, perfil e CRUD**.  
+Dá pra expandir com upload de foto, redefinição de senha, etc.
+
+Quer que eu te monte também um **roteiro didático (passo a passo)** para ensinar isso em sala, tipo dividido em módulos semanais?
